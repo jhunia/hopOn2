@@ -106,7 +106,10 @@ export default function Navbar() {
               </div>
             </div>
             <span className="text-xl font-bold tracking-tight">
-              <span className={cn(scrolled ? 'text-hop-ink' : 'text-hop-ink')}>
+              <span className={cn(
+                'transition-colors duration-300',
+                isHomePage && !scrolled ? 'text-white' : 'text-hop-ink'
+              )}>
                 hop
               </span>
               <span className="text-hop-orange">On</span>
@@ -118,8 +121,8 @@ export default function Navbar() {
             <Link
               href="/search"
               className={cn(
-                'text-sm font-medium transition-colors hover:text-hop-orange',
-                scrolled ? 'text-hop-muted' : 'text-hop-muted'
+                'text-sm font-medium transition-colors duration-300 hover:text-hop-orange',
+                isHomePage && !scrolled ? 'text-white/70 hover:text-white' : 'text-hop-muted'
               )}
             >
               Find Trips
@@ -127,8 +130,8 @@ export default function Navbar() {
             <Link
               href="/track"
               className={cn(
-                'text-sm font-medium transition-colors hover:text-hop-orange',
-                scrolled ? 'text-hop-muted' : 'text-hop-muted'
+                'text-sm font-medium transition-colors duration-300 hover:text-hop-orange',
+                isHomePage && !scrolled ? 'text-white/70 hover:text-white' : 'text-hop-muted'
               )}
             >
               Track Bus
@@ -136,8 +139,8 @@ export default function Navbar() {
             <Link
               href="/about"
               className={cn(
-                'text-sm font-medium transition-colors hover:text-hop-orange',
-                scrolled ? 'text-hop-muted' : 'text-hop-muted'
+                'text-sm font-medium transition-colors duration-300 hover:text-hop-orange',
+                isHomePage && !scrolled ? 'text-white/70 hover:text-white' : 'text-hop-muted'
               )}
             >
               For Companies
@@ -157,10 +160,16 @@ export default function Navbar() {
                       {user.name.charAt(0).toUpperCase()}
                     </span>
                   </div>
-                  <span className="text-sm font-medium text-hop-ink max-w-[120px] truncate">
+                  <span className={cn(
+                    'text-sm font-medium max-w-[120px] truncate transition-colors duration-300',
+                    isHomePage && !scrolled ? 'text-white' : 'text-hop-ink'
+                  )}>
                     {user.name}
                   </span>
-                  <ChevronDown className="w-4 h-4 text-hop-muted" />
+                  <ChevronDown className={cn(
+                    'w-4 h-4 transition-colors duration-300',
+                    isHomePage && !scrolled ? 'text-white/70' : 'text-hop-muted'
+                  )} />
                 </button>
 
                 {profileOpen && (
@@ -229,12 +238,15 @@ export default function Navbar() {
           {/* Mobile Hamburger */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden p-2 rounded-lg hover:bg-hop-orange-light transition-colors cursor-pointer"
+            className={cn(
+              'lg:hidden p-2 rounded-lg transition-colors cursor-pointer',
+              isHomePage && !scrolled ? 'hover:bg-white/10' : 'hover:bg-hop-orange-light'
+            )}
           >
             {mobileOpen ? (
-              <X className="w-6 h-6 text-hop-ink" />
+              <X className={cn('w-6 h-6', isHomePage && !scrolled ? 'text-white' : 'text-hop-ink')} />
             ) : (
-              <Menu className="w-6 h-6 text-hop-ink" />
+              <Menu className={cn('w-6 h-6', isHomePage && !scrolled ? 'text-white' : 'text-hop-ink')} />
             )}
           </button>
         </div>
@@ -242,8 +254,8 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="lg:hidden bg-white border-t border-hop-border animate-slide-up">
-          <div className="px-4 py-4 space-y-1">
+        <div className="lg:hidden absolute top-full left-0 right-0 bg-white/95 backdrop-blur-2xl border-b border-hop-border shadow-2xl animate-fade-in-up origin-top">
+          <div className="px-4 py-6 space-y-2">
             <Link
               href="/search"
               className="block px-4 py-3 text-sm font-medium text-hop-ink rounded-xl hover:bg-hop-orange-light transition-colors"
@@ -305,14 +317,14 @@ export default function Navbar() {
                 </button>
               </>
             ) : (
-              <div className="flex gap-3 px-4 pt-2">
-                <Link href="/auth/login" className="flex-1" onClick={() => setMobileOpen(false)}>
-                  <Button variant="outline" size="md" className="w-full">
+              <div className="flex flex-col gap-3 px-4 pt-4 pb-2">
+                <Link href="/auth/login" className="w-full" onClick={() => setMobileOpen(false)}>
+                  <Button variant="outline" size="lg" className="w-full bg-transparent">
                     Sign In
                   </Button>
                 </Link>
-                <Link href="/auth/register" className="flex-1" onClick={() => setMobileOpen(false)}>
-                  <Button variant="primary" size="md" className="w-full">
+                <Link href="/auth/register" className="w-full" onClick={() => setMobileOpen(false)}>
+                  <Button variant="primary" size="lg" className="w-full shadow-lg">
                     Get Started
                   </Button>
                 </Link>

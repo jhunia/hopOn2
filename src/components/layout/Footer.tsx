@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 export default function Footer() {
   return (
-    <footer className="bg-hop-dark text-white">
+    <footer className="bg-black text-white">
       {/* Main Footer */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
@@ -46,14 +46,20 @@ export default function Footer() {
               Travel
             </h3>
             <ul className="space-y-3">
-              {['Find Trips', 'Track a Bus', 'My Bookings', 'Popular Routes', 'Bus Stations'].map(
+              {[
+                { name: 'Find Trips', link: '/search' },
+                { name: 'Track a Bus', link: '/track' },
+                { name: 'My Bookings', link: '/bookings' },
+                { name: 'Popular Routes', link: '/search' },
+                { name: 'Bus Stations', link: '/search' }
+              ].map(
                 (item) => (
-                  <li key={item}>
+                  <li key={item.name}>
                     <Link
-                      href="#"
+                      href={item.link}
                       className="text-sm text-white/50 hover:text-hop-orange transition-colors"
                     >
-                      {item}
+                      {item.name}
                     </Link>
                   </li>
                 )
@@ -67,14 +73,16 @@ export default function Footer() {
               For Companies
             </h3>
             <ul className="space-y-3">
-              {['Register Company', 'Manage Fleet', 'Driver Portal', 'Analytics', 'API Access'].map(
+              {[
+                { name: 'Register Company', link: '/company/register' }
+              ].map(
                 (item) => (
-                  <li key={item}>
+                  <li key={item.name}>
                     <Link
-                      href="#"
+                      href={item.link}
                       className="text-sm text-white/50 hover:text-hop-orange transition-colors"
                     >
-                      {item}
+                      {item.name}
                     </Link>
                   </li>
                 )
@@ -88,14 +96,20 @@ export default function Footer() {
               Support
             </h3>
             <ul className="space-y-3">
-              {['Help Centre', 'Contact Us', 'FAQs', 'Terms of Service', 'Privacy Policy'].map(
+              {[
+                { name: 'Help Centre', link: '/support' },
+                { name: 'Contact Us', link: '/contact' },
+                { name: 'FAQs', link: '/faq' },
+                { name: 'Terms of Service', link: '/terms' },
+                { name: 'Privacy Policy', link: '/privacy' }
+              ].map(
                 (item) => (
-                  <li key={item}>
+                  <li key={item.name}>
                     <Link
-                      href="#"
+                      href={item.link}
                       className="text-sm text-white/50 hover:text-hop-orange transition-colors"
                     >
-                      {item}
+                      {item.name}
                     </Link>
                   </li>
                 )
@@ -112,13 +126,13 @@ export default function Footer() {
             © {new Date().getFullYear()} hopOn. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
-            <Link href="#" className="text-xs text-white/30 hover:text-white/60 transition-colors">
+            <Link href="/terms" className="text-xs text-white/30 hover:text-white/60 transition-colors">
               Terms
             </Link>
-            <Link href="#" className="text-xs text-white/30 hover:text-white/60 transition-colors">
+            <Link href="/privacy" className="text-xs text-white/30 hover:text-white/60 transition-colors">
               Privacy
             </Link>
-            <Link href="#" className="text-xs text-white/30 hover:text-white/60 transition-colors">
+            <Link href="/cookies" className="text-xs text-white/30 hover:text-white/60 transition-colors">
               Cookies
             </Link>
           </div>

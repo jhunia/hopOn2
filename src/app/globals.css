@@ -106,8 +106,32 @@ html {
   animation: slideUp 0.4s ease-out forwards;
 }
 
+/* Slow spin (for compass/loader icons) */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+/* Bus driving animation */
+@keyframes drive-bus {
+  0% { left: 0%; transform: scaleX(1) translateY(0); }
+  45% { left: calc(100% - 40px); transform: scaleX(1) translateY(0); }
+  50% { left: calc(100% - 40px); transform: scaleX(-1) translateY(0); }
+  95% { left: 0%; transform: scaleX(-1) translateY(0); }
+  100% { left: 0%; transform: scaleX(1) translateY(0); }
+}
+
+.animate-drive-bus {
+  animation: drive-bus 8s ease-in-out infinite;
+}
+
 /* Mapbox overrides */
 .mapboxgl-ctrl-logo,
 .mapboxgl-ctrl-attrib {
   display: none !important;
 }
+

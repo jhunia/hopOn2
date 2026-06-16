@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Outfit } from "next/font/google";
+import { Poppins } from "next/font/google";
 import { Toaster } from "react-hot-toast";
 import "./globals.css";
 
-const outfit = Outfit({
+const poppins = Poppins({
   subsets: ["latin"],
-  variable: "--font-outfit",
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  variable: "--font-poppins",
 });
 
 export const metadata: Metadata = {
@@ -22,17 +23,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full antialiased">
-      <head>
-        <link href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,300,400&display=swap" rel="stylesheet" />
-      </head>
-      <body className={`${outfit.variable} min-h-full flex flex-col font-sans`}>
+      <body className={`${poppins.variable} min-h-full flex flex-col font-sans`}>
         {children}
         <Toaster
           position="top-right"
           toastOptions={{
             duration: 4000,
             style: {
-              fontFamily: "'Satoshi', sans-serif",
+              fontFamily: "var(--font-poppins), sans-serif",
               fontWeight: 600,
               fontSize: '13px',
               borderRadius: '12px',
@@ -50,3 +48,4 @@ export default function RootLayout({
     </html>
   );
 }
+
