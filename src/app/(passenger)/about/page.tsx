@@ -48,10 +48,13 @@ export default function AboutCompaniesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-hop-bg pt-20">
-      
+    <div
+      className="min-h-screen pt-20 text-white selection:bg-hop-orange selection:text-white"
+      style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.90) 0%, rgba(0,0,0,0.55) 50%, rgba(0,0,0,0.90) 100%), url("/images/luxury-hero.png") center/cover no-repeat' }}
+    >
+
       {/* Hero Banner Header */}
-      <section className="relative bg-hop-dark text-white py-20 overflow-hidden">
+      <section className="relative py-20 overflow-hidden border-b border-white/10">
         {/* Subtle grid pattern background */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
         
@@ -73,7 +76,7 @@ export default function AboutCompaniesPage() {
       {/* Highlights Grid */}
       <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-3 gap-8">
-          <Card padding="md" className="border border-neutral-200/60 bg-white hover:shadow-md transition-all">
+          <Card padding="md" className="bg-white/85 backdrop-blur-3xl border border-white/50 shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all">
             <div className="w-12 h-12 rounded-xl bg-hop-orange/10 flex items-center justify-center text-hop-orange mb-5">
               <Zap className="w-6 h-6" />
             </div>
@@ -83,7 +86,7 @@ export default function AboutCompaniesPage() {
             </p>
           </Card>
 
-          <Card padding="md" className="border border-neutral-200/60 bg-white hover:shadow-md transition-all">
+          <Card padding="md" className="bg-white/85 backdrop-blur-3xl border border-white/50 shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all">
             <div className="w-12 h-12 rounded-xl bg-hop-green/10 flex items-center justify-center text-hop-green mb-5">
               <TrendingUp className="w-6 h-6" />
             </div>
@@ -93,7 +96,7 @@ export default function AboutCompaniesPage() {
             </p>
           </Card>
 
-          <Card padding="md" className="border border-neutral-200/60 bg-white hover:shadow-md transition-all">
+          <Card padding="md" className="bg-white/85 backdrop-blur-3xl border border-white/50 shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all">
             <div className="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600 mb-5">
               <Map className="w-6 h-6" />
             </div>
@@ -106,17 +109,17 @@ export default function AboutCompaniesPage() {
       </section>
 
       {/* Operator Lead Generation & Testimonies split */}
-      <section className="bg-white border-y border-hop-border/50 py-20">
+      <section className="border-y border-white/10 py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-12 items-start">
             
             {/* Left Column — Marketing text & Quotes */}
             <div className="lg:col-span-7 space-y-8">
               <div>
-                <h2 className="text-3xl font-black text-hop-ink tracking-tight">
+                <h2 className="text-3xl font-black text-white tracking-tight">
                   Trusted by West Africa's leading transport operators
                 </h2>
-                <p className="text-sm text-hop-muted mt-3 leading-relaxed max-w-xl">
+                <p className="text-sm text-white/60 mt-3 leading-relaxed max-w-xl">
                   Hundreds of buses are tracking their telemetry and receiving cashless mobile bookings daily. See what terminal managers have to say.
                 </p>
               </div>
@@ -124,26 +127,26 @@ export default function AboutCompaniesPage() {
               {/* Quotes Testimonials */}
               <div className="space-y-6">
                 <blockquote className="border-l-4 border-hop-orange pl-5 py-2">
-                  <p className="text-xs italic text-hop-ink font-medium leading-relaxed">
+                  <p className="text-xs italic text-white/80 font-medium leading-relaxed">
                     "Before hopOn, when a passenger got off at Nkawkaw on an Accra-Kumasi trip, their seat stayed empty. With Join In-Transit, that seat is automatically booked by waitlisted passengers at Nkawkaw. Our average revenue per trip increased by 22%."
                   </p>
-                  <cite className="block text-[10px] font-bold uppercase tracking-wider text-hop-muted mt-2 not-italic">
+                  <cite className="block text-[10px] font-bold uppercase tracking-wider text-white/40 mt-2 not-italic">
                     — Kofi Jeoun, Terminal Director at VIP Jeoun Logistics
                   </cite>
                 </blockquote>
 
                 <blockquote className="border-l-4 border-hop-green pl-5 py-2">
-                  <p className="text-xs italic text-hop-ink font-medium leading-relaxed">
+                  <p className="text-xs italic text-white/80 font-medium leading-relaxed">
                     "Managing drivers and vehicles in multiple terminals was a logistics headache. hopOn gave us a centralized dispatcher portal with real-time GPS locations and cashless ticketing that our passengers love."
                   </p>
-                  <cite className="block text-[10px] font-bold uppercase tracking-wider text-hop-muted mt-2 not-italic">
+                  <cite className="block text-[10px] font-bold uppercase tracking-wider text-white/40 mt-2 not-italic">
                     — Emmanuel Osei, Fleet Lead at STC Terminal
                   </cite>
                 </blockquote>
               </div>
 
               {/* Check features */}
-              <div className="grid grid-cols-2 gap-4 text-xs font-bold text-hop-ink pt-4">
+              <div className="grid grid-cols-2 gap-4 text-xs font-bold text-white/80 pt-4">
                 <div className="flex items-center gap-2">
                   <CheckCircle className="w-4 h-4 text-hop-green" /> Real-time Dispatch Control
                 </div>
@@ -160,7 +163,7 @@ export default function AboutCompaniesPage() {
             </div>
 
             {/* Right Column — Partnership Request Form */}
-            <div className="lg:col-span-5 bg-hop-bg rounded-3xl border border-hop-border/40 p-6 sm:p-8 shadow-sm">
+            <div className="lg:col-span-5 bg-white/85 backdrop-blur-3xl rounded-[24px] border border-white/50 p-6 sm:p-8 shadow-2xl">
               <h3 className="text-lg font-black text-hop-ink">Partner with hopOn</h3>
               <p className="text-xs text-hop-muted mt-1">Submit your fleet info to schedule a demo.</p>
 

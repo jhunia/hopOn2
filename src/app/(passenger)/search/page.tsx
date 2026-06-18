@@ -105,12 +105,17 @@ function SearchResultsContent() {
   };
 
   return (
-    <div className="min-h-screen pt-24 pb-20 bg-[#FBFBFC]">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div
+      className="min-h-screen text-white selection:bg-hop-orange selection:text-white pb-20"
+      style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.90) 0%, rgba(0,0,0,0.55) 50%, rgba(0,0,0,0.90) 100%), url("/images/luxury-hero.png") center/cover no-repeat' }}
+    >
+      <div className="relative z-10 pt-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h1 className="text-3xl sm:text-4xl font-black mb-6 drop-shadow-md">Find your next trip</h1>
+        
         {/* Modify Search Panel */}
         <form
           onSubmit={handleSearchSubmit}
-          className="bg-white rounded-xl border border-neutral-200/80 p-5 shadow-sm flex flex-col md:flex-row items-center gap-3 mb-8"
+          className="bg-white/85 backdrop-blur-3xl rounded-[24px] border border-white/50 p-5 shadow-2xl flex flex-col md:flex-row items-center gap-3 mb-8"
         >
           <div className="relative flex-1 w-full">
             <Input
@@ -148,7 +153,7 @@ function SearchResultsContent() {
         </form>
 
         {/* Sort & Filter Controls */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6 border-b border-neutral-200/60 pb-4">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6 border-b border-white/20 pb-4">
           {/* Sorting Pills */}
           <div className="flex items-center gap-2 w-full sm:w-auto overflow-x-auto pb-1 sm:pb-0">
             {[
@@ -161,8 +166,8 @@ function SearchResultsContent() {
                 onClick={() => setActiveSort(tab.id as any)}
                 className={`flex-shrink-0 px-4 py-2 rounded-lg text-xs font-bold transition-all border cursor-pointer ${
                   activeSort === tab.id
-                    ? 'bg-hop-dark text-white border-hop-dark'
-                    : 'bg-white text-hop-muted border-neutral-200 hover:border-neutral-400 hover:text-hop-ink'
+                    ? 'bg-hop-orange text-white border-hop-orange shadow-md'
+                    : 'bg-white/10 text-white/80 border-white/20 hover:bg-white/20 hover:text-white'
                 }`}
               >
                 {tab.label}
@@ -172,27 +177,27 @@ function SearchResultsContent() {
 
           {/* Filtering selectors */}
           <div className="flex items-center gap-3 w-full sm:w-auto justify-end">
-            <SlidersHorizontal className="w-4 h-4 text-hop-muted" />
+            <SlidersHorizontal className="w-4 h-4 text-white/60" />
             <select
               value={filterCompany}
               onChange={(e) => setFilterCompany(e.target.value)}
-              className="bg-white border border-neutral-200 rounded-lg px-3 py-2 text-xs font-bold text-hop-ink focus:outline-none focus:ring-1 focus:ring-hop-orange cursor-pointer"
+              className="bg-white/10 backdrop-blur-md border border-white/20 rounded-lg px-3 py-2 text-xs font-bold text-white focus:outline-none focus:ring-1 focus:ring-hop-orange cursor-pointer"
             >
-              <option value="all">All Companies</option>
-              <option value="VIP Jeoun">VIP Jeoun</option>
-              <option value="Intercity STC">Intercity STC</option>
-              <option value="OA Travel">OA Travel</option>
+              <option value="all" className="text-hop-ink">All Companies</option>
+              <option value="VIP Jeoun" className="text-hop-ink">VIP Jeoun</option>
+              <option value="Intercity STC" className="text-hop-ink">Intercity STC</option>
+              <option value="OA Travel" className="text-hop-ink">OA Travel</option>
             </select>
           </div>
         </div>
 
         {/* Header Results Info */}
         <div className="mb-6 flex items-center justify-between">
-          <p className="text-xs font-bold text-hop-muted">
-            Found <span className="text-hop-ink">{filteredTrips.length}</span> trips available
+          <p className="text-xs font-bold text-white/70">
+            Found <span className="text-white">{filteredTrips.length}</span> trips available
           </p>
           {origin && destination && (
-            <span className="text-xs font-semibold text-hop-muted flex items-center gap-1.5">
+            <span className="text-xs font-semibold text-white/70 flex items-center gap-1.5">
               {origin} <ArrowRight className="w-3 h-3 text-hop-orange" /> {destination}
             </span>
           )}
@@ -205,8 +210,8 @@ function SearchResultsContent() {
               <TripCard key={trip.id} trip={trip} onSelect={handleSelectTrip} />
             ))
           ) : (
-            <div className="bg-white rounded-xl border border-neutral-200/80 p-12 text-center flex flex-col items-center justify-center shadow-sm">
-              <div className="w-16 h-16 rounded-full bg-hop-orange-light flex items-center justify-center mb-4">
+            <div className="bg-white/85 backdrop-blur-3xl rounded-[24px] border border-white/50 p-12 text-center flex flex-col items-center justify-center shadow-2xl">
+              <div className="w-16 h-16 rounded-full bg-hop-orange/10 flex items-center justify-center mb-4">
                 <Frown className="w-8 h-8 text-hop-orange" />
               </div>
               <h3 className="text-lg font-bold text-hop-ink">No trips found</h3>

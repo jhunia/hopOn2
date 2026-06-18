@@ -154,7 +154,10 @@ export default function TrackBusPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen pt-24 pb-20 flex items-center justify-center font-bold text-hop-muted bg-hop-bg">
+      <div
+        className="min-h-screen pt-24 pb-20 px-4 sm:px-6 lg:px-8 flex items-center justify-center text-white"
+        style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.90) 0%, rgba(0,0,0,0.55) 50%, rgba(0,0,0,0.90) 100%), url("/images/luxury-hero.png") center/cover no-repeat' }}
+      >
         <div className="w-8 h-8 rounded-full border-4 border-hop-orange border-t-transparent animate-spin" />
       </div>
     );
@@ -166,7 +169,10 @@ export default function TrackBusPage() {
   }
 
   return (
-    <div className="min-h-screen bg-hop-bg pt-24 pb-20 px-4 sm:px-6 lg:px-8">
+    <div
+      className="min-h-screen pt-24 pb-20 px-4 sm:px-6 lg:px-8 text-white selection:bg-hop-orange selection:text-white"
+      style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.90) 0%, rgba(0,0,0,0.55) 50%, rgba(0,0,0,0.90) 100%), url("/images/luxury-hero.png") center/cover no-repeat' }}
+    >
       <div className="max-w-7xl mx-auto space-y-6">
         
         {/* Header Navigation & Live Info Bar */}
@@ -174,23 +180,23 @@ export default function TrackBusPage() {
           <div className="flex items-center gap-3">
             <button
               onClick={() => router.push('/')}
-              className="p-2 bg-white rounded-xl border border-neutral-200/80 hover:bg-neutral-50 cursor-pointer text-hop-ink transition-all shadow-sm"
+              className="p-2 bg-white/10 backdrop-blur-md rounded-xl border border-white/20 hover:bg-white/20 cursor-pointer text-white transition-all"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
             <div>
-              <h1 className="text-2xl font-black text-hop-ink tracking-tight flex items-center gap-2">
+              <h1 className="text-2xl font-black text-white tracking-tight flex items-center gap-2">
                 Live Bus Tracker
                 <LiveBadge />
               </h1>
-              <p className="text-xs text-hop-muted">Real-time GPS bus location & transit timeline</p>
+              <p className="text-xs text-white/60">Real-time GPS bus location &amp; transit timeline</p>
             </div>
           </div>
 
           {/* Web Socket Connection Status */}
-          <div className="flex items-center gap-3 bg-white border border-neutral-200/80 rounded-2xl px-4 py-2.5 shadow-sm">
+          <div className="flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-2.5">
             <span className={`w-2 h-2 rounded-full ${socketConnected ? 'bg-hop-green animate-pulse' : 'bg-red-500'}`} />
-            <span className="text-[10px] font-black text-hop-muted uppercase tracking-wider">
+            <span className="text-[10px] font-black text-white/70 uppercase tracking-wider">
               {socketConnected ? 'Real-time Feed Connected' : 'Feed Offline (Retrying...)'}
             </span>
           </div>
@@ -203,7 +209,7 @@ export default function TrackBusPage() {
           <div className="lg:col-span-7 space-y-6">
             
             {/* Map Container */}
-            <div className="bg-white rounded-3xl border border-neutral-200/80 overflow-hidden shadow-sm p-2">
+            <div className="bg-white/85 backdrop-blur-3xl rounded-[24px] border border-white/50 overflow-hidden shadow-2xl p-2">
               {location ? (
                 <MapView
                   tripId={tripId as string}
@@ -222,17 +228,17 @@ export default function TrackBusPage() {
 
             {/* Telemetry Stats HUD */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              <Card padding="sm" className="border border-neutral-200/60 flex flex-col justify-between hover:shadow-sm">
+              <Card padding="sm" className="bg-white/85 backdrop-blur-3xl border border-white/50 shadow-xl flex flex-col justify-between">
                 <span className="text-[9px] font-black text-hop-muted uppercase tracking-wider">Latitude</span>
                 <p className="text-sm font-bold text-hop-ink mt-2 font-mono">{location?.latitude.toFixed(5) || '—'}</p>
               </Card>
               
-              <Card padding="sm" className="border border-neutral-200/60 flex flex-col justify-between hover:shadow-sm">
+              <Card padding="sm" className="bg-white/85 backdrop-blur-3xl border border-white/50 shadow-xl flex flex-col justify-between">
                 <span className="text-[9px] font-black text-hop-muted uppercase tracking-wider">Longitude</span>
                 <p className="text-sm font-bold text-hop-ink mt-2 font-mono">{location?.longitude.toFixed(5) || '—'}</p>
               </Card>
               
-              <Card padding="sm" className="border border-neutral-200/60 flex flex-col justify-between hover:shadow-sm">
+              <Card padding="sm" className="bg-white/85 backdrop-blur-3xl border border-white/50 shadow-xl flex flex-col justify-between">
                 <span className="text-[9px] font-black text-hop-muted uppercase tracking-wider">Speed</span>
                 <div className="flex items-baseline gap-1 mt-2">
                   <span className="text-lg font-black text-hop-orange font-mono">{location?.speed || 0}</span>
@@ -240,7 +246,7 @@ export default function TrackBusPage() {
                 </div>
               </Card>
               
-              <Card padding="sm" className="border border-neutral-200/60 flex flex-col justify-between hover:shadow-sm">
+              <Card padding="sm" className="bg-white/85 backdrop-blur-3xl border border-white/50 shadow-xl flex flex-col justify-between">
                 <span className="text-[9px] font-black text-hop-muted uppercase tracking-wider">Heading</span>
                 <div className="flex items-center gap-1.5 mt-2">
                   <Navigation
@@ -258,7 +264,7 @@ export default function TrackBusPage() {
           <div className="lg:col-span-5 space-y-6">
             
             {/* Sequential Route Stops List */}
-            <Card padding="md" className="border border-neutral-200/80 shadow-sm bg-white">
+            <Card padding="md" className="bg-white/85 backdrop-blur-3xl border border-white/50 shadow-2xl">
               <h3 className="text-sm font-black text-hop-ink uppercase tracking-wider border-b border-neutral-100 pb-3 flex items-center gap-2">
                 <Map className="w-4 h-4 text-hop-orange" />
                 Trip Schedule Progression
@@ -330,7 +336,7 @@ export default function TrackBusPage() {
             <Button
               onClick={() => router.push('/')}
               variant="outline"
-              className="w-full justify-center text-xs h-12 rounded-2xl hover:bg-neutral-50 border-neutral-300"
+              className="w-full justify-center text-xs h-12 rounded-2xl border-white/20 text-white hover:bg-white/10"
             >
               Return to Passenger Dashboard
             </Button>

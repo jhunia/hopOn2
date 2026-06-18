@@ -7,6 +7,7 @@ import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
 import { Mail, Phone, Lock, User, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 import toast from 'react-hot-toast';
 
 export default function RegisterPage() {
@@ -37,8 +38,14 @@ export default function RegisterPage() {
   return (
     <div className="min-h-screen bg-[#FBFBFC] flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
-        <Link href="/" className="inline-block text-2xl font-black tracking-tight text-hop-ink">
-          hop<span className="text-hop-orange">On</span>
+        <Link href="/" className="inline-block flex justify-center">
+          <Image
+            src="/hopOn_v4.png"
+            alt="hopOn logo"
+            width={120}
+            height={48}
+            className="object-contain"
+          />
         </Link>
         <h2 className="mt-6 text-2xl font-extrabold text-hop-ink tracking-tight">Create your account</h2>
         <p className="mt-1.5 text-xs text-hop-muted">Start booking and tracking bus trips in seconds</p>

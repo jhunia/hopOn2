@@ -58,7 +58,10 @@ export default function TrackLookupPage() {
   };
 
   return (
-    <div className="min-h-screen pt-24 pb-20 bg-hop-bg">
+    <div
+      className="min-h-screen pt-24 pb-20 text-white selection:bg-hop-orange selection:text-white"
+      style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.90) 0%, rgba(0,0,0,0.55) 50%, rgba(0,0,0,0.90) 100%), url("/images/luxury-hero.png") center/cover no-repeat' }}
+    >
       <div className="max-w-lg mx-auto px-4">
 
         {/* ── ACTIVE BOOKING CARD (if logged in + has booking) ─── */}

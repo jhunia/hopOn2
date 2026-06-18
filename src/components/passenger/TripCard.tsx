@@ -3,7 +3,6 @@
 import React from 'react';
 import type { Trip } from '@/types';
 import { formatTime, formatGHS } from '@/lib/utils';
-import Card from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
 import {
   Wifi,
@@ -24,9 +23,9 @@ export default function TripCard({ trip, onSelect }: TripCardProps) {
   const isLive = trip.status === 'ON_ROUTE' || trip.status === 'BOARDING';
 
   return (
-    <Card
-      padding="none"
-      className="overflow-hidden border border-hop-border/30 hover:border-hop-orange/30 group"
+    <div
+      onClick={onSelect ? () => onSelect(trip.id) : undefined}
+      className={`overflow-hidden rounded-2xl bg-white/85 backdrop-blur-3xl border border-white/50 hover:bg-white/95 hover:border-white transition-all shadow-xl group ${onSelect ? 'cursor-pointer hover:-translate-y-1' : ''}`}
     >
       <div className="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
         {/* Company & Timeline */}
@@ -132,6 +131,6 @@ export default function TripCard({ trip, onSelect }: TripCardProps) {
           ) : null}
         </div>
       </div>
-    </Card>
+    </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { useAuthStore } from '@/store/auth.store';
@@ -57,21 +58,13 @@ export default function Sidebar({ role, collapsed, setCollapsed }: SidebarProps)
       <div>
         <div className="h-16 lg:h-20 flex items-center justify-between px-4 border-b border-hop-border/30">
           <Link href="/" className="flex items-center gap-2 overflow-hidden">
-            <div className="relative flex-shrink-0">
-              <div className="w-9 h-9 rounded-xl bg-hop-orange flex items-center justify-center">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                  <path d="M3 17h1l1-5h14l1 5h1a1 1 0 011 1v1a1 1 0 01-1 1H2a1 1 0 01-1-1v-1a1 1 0 011-1z" fill="white" opacity="0.9" />
-                  <rect x="4" y="7" width="16" height="5" rx="2" fill="white" />
-                  <circle cx="7" cy="20" r="1.5" fill="white" />
-                  <circle cx="17" cy="20" r="1.5" fill="white" />
-                </svg>
-              </div>
-            </div>
-            {!collapsed && (
-              <span className="text-lg font-bold tracking-tight text-hop-ink">
-                hop<span className="text-hop-orange">On</span>
-              </span>
-            )}
+            <Image
+              src="/hopOn_v4.png"
+              alt="hopOn logo"
+              width={100}
+              height={40}
+              className="object-contain"
+            />
           </Link>
           <button
             onClick={() => setCollapsed(!collapsed)}

@@ -90,22 +90,25 @@ export default function BookingsPage() {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen pt-24 pb-20 bg-hop-bg">
+      <div
+        className="min-h-screen pt-24 pb-20 text-white selection:bg-hop-orange selection:text-white"
+        style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.90) 0%, rgba(0,0,0,0.55) 50%, rgba(0,0,0,0.90) 100%), url("/images/luxury-hero.png") center/cover no-repeat' }}
+      >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
             <div>
-              <h1 className="text-3xl font-extrabold tracking-tight text-hop-ink">My Bookings</h1>
-              <p className="text-sm text-hop-muted mt-1">Manage your active passes and trip history</p>
+              <h1 className="text-3xl font-extrabold tracking-tight text-white">My Bookings</h1>
+              <p className="text-sm text-white/60 mt-1">Manage your active passes and trip history</p>
             </div>
 
           {/* Toggle buttons */}
-          <div className="flex border-b border-hop-border/40 sm:border-b-0 bg-white p-1.5 rounded-xl border border-hop-border/30">
+          <div className="flex border-b border-white/20 sm:border-b-0 bg-white/10 backdrop-blur-md p-1.5 rounded-xl border border-white/20">
             <button
               onClick={() => setFilter('upcoming')}
               className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 filter === 'upcoming'
-                  ? 'bg-hop-dark text-white shadow-sm'
-                  : 'text-hop-muted hover:text-hop-ink'
+                  ? 'bg-hop-orange text-white shadow-sm'
+                  : 'text-white/60 hover:text-white'
               }`}
             >
               Upcoming Trips
@@ -114,8 +117,8 @@ export default function BookingsPage() {
               onClick={() => setFilter('past')}
               className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 filter === 'past'
-                  ? 'bg-hop-dark text-white shadow-sm'
-                  : 'text-hop-muted hover:text-hop-ink'
+                  ? 'bg-hop-orange text-white shadow-sm'
+                  : 'text-white/60 hover:text-white'
               }`}
             >
               Trip History
@@ -129,10 +132,9 @@ export default function BookingsPage() {
             displayedBookings.map((booking) => {
               const trip = booking.trip;
               return (
-                <Card
+                <div
                   key={booking.id}
-                  padding="none"
-                  className="overflow-hidden border border-hop-border/30 hover:border-hop-orange/20 hover:shadow-md"
+                  className="overflow-hidden rounded-2xl bg-white/85 backdrop-blur-3xl border border-white/50 shadow-xl hover:bg-white/95 hover:shadow-2xl transition-all"
                 >
                   <div className="p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                     <div className="space-y-3 flex-1">
@@ -203,12 +205,12 @@ export default function BookingsPage() {
                       </Button>
                     </div>
                   </div>
-                </Card>
+                </div>
               );
             })
           ) : (
-            <div className="bg-white rounded-3xl border border-hop-border/40 p-12 text-center flex flex-col items-center justify-center shadow-sm">
-              <div className="w-16 h-16 rounded-full bg-hop-orange-light/50 flex items-center justify-center mb-4">
+            <div className="bg-white/85 backdrop-blur-3xl rounded-[24px] border border-white/50 p-12 text-center flex flex-col items-center justify-center shadow-2xl">
+              <div className="w-16 h-16 rounded-full bg-hop-orange/10 flex items-center justify-center mb-4">
                 <Ticket className="w-8 h-8 text-hop-orange" />
               </div>
               <h3 className="text-lg font-bold text-hop-ink">No bookings found</h3>

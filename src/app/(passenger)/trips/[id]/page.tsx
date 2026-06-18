@@ -254,7 +254,7 @@ function PassengerStepper({
   onChange: (n: number) => void;
 }) {
   return (
-    <div className="bg-white rounded-3xl border border-hop-border/40 p-5 sm:p-6 shadow-sm mb-6">
+    <div className="bg-white/85 backdrop-blur-3xl rounded-[24px] border border-white/50 p-5 sm:p-6 shadow-2xl mb-6">
       <div className="flex items-center gap-3 mb-4">
         <div className="w-8 h-8 rounded-xl bg-hop-orange/10 flex items-center justify-center">
           <Users className="w-4 h-4 text-hop-orange" />
@@ -414,19 +414,22 @@ export default function TripDetailPage() {
   const allSeatsChosen = selectedSeatIds.length === localPassengerCount;
 
   return (
-    <div className="min-h-screen pt-24 pb-20">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div
+      className="min-h-screen text-white selection:bg-hop-orange selection:text-white pb-20"
+      style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.90) 0%, rgba(0,0,0,0.55) 50%, rgba(0,0,0,0.90) 100%), url("/images/luxury-hero.png") center/cover no-repeat' }}
+    >
+      <div className="relative z-10 pt-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Back Link */}
         <button
           onClick={() => router.back()}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-hop-muted hover:text-hop-orange transition-colors cursor-pointer mb-6"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-white/70 hover:text-white transition-colors cursor-pointer mb-6"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to results
         </button>
 
         {/* Trip Overview Header */}
-        <div className="bg-white border border-hop-border/40 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
+        <div className="bg-white/85 backdrop-blur-3xl border border-white/50 rounded-[24px] p-6 sm:p-8 shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
           <div className="space-y-2">
             <div className="flex items-center gap-3 flex-wrap">
               <Badge variant="live" size="sm" dot>
@@ -480,10 +483,10 @@ export default function TripDetailPage() {
         <div className="grid lg:grid-cols-12 gap-8 items-start">
           {/* Seat Map */}
           <div className="lg:col-span-7">
-            <h3 className="text-lg font-bold text-hop-ink mb-4 flex items-center gap-2">
+            <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2 drop-shadow-md">
               <span className="w-1.5 h-6 rounded-full bg-hop-orange" />
               Select {localPassengerCount === 1 ? 'Your Seat' : `${localPassengerCount} Seats`}
-              <span className="text-xs font-normal text-hop-muted ml-1">
+              <span className="text-xs font-normal text-white/60 ml-1">
                 — {cfg.model} · {cfg.totalSeats} seats total
               </span>
             </h3>
@@ -497,7 +500,7 @@ export default function TripDetailPage() {
           </div>
 
           {/* Options Panel */}
-          <div className="lg:col-span-5 bg-white rounded-3xl border border-hop-border/40 p-6 sm:p-8 space-y-6 shadow-sm sticky top-24">
+          <div className="lg:col-span-5 bg-white/85 backdrop-blur-3xl rounded-[24px] border border-white/50 p-6 sm:p-8 space-y-6 shadow-2xl sticky top-24">
             <h3 className="text-lg font-bold text-hop-ink">Configure Journey</h3>
 
             {/* Boarding stop */}

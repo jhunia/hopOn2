@@ -32,17 +32,20 @@ export default function ProfilePage() {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen pt-24 pb-20 bg-hop-bg">
+      <div
+        className="min-h-screen pt-24 pb-20 text-white selection:bg-hop-orange selection:text-white"
+        style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.90) 0%, rgba(0,0,0,0.55) 50%, rgba(0,0,0,0.90) 100%), url("/images/luxury-hero.png") center/cover no-repeat' }}
+      >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
-            <h1 className="text-3xl font-extrabold tracking-tight text-hop-ink">My Profile</h1>
-            <p className="text-sm text-hop-muted mt-1">Manage your account credentials and default payment setups</p>
+            <h1 className="text-3xl font-extrabold tracking-tight text-white">My Profile</h1>
+            <p className="text-sm text-white/60 mt-1">Manage your account credentials and default payment setups</p>
           </div>
 
         <form onSubmit={handleSave} className="grid md:grid-cols-12 gap-8 items-start">
           {/* Left Column: Avatar & Summary */}
           <div className="md:col-span-4 space-y-6">
-            <Card padding="md" className="text-center flex flex-col items-center justify-center">
+            <Card padding="md" className="bg-white/85 backdrop-blur-3xl border border-white/50 shadow-xl text-center flex flex-col items-center justify-center">
               <div className="w-20 h-20 rounded-full bg-hop-orange/10 flex items-center justify-center text-hop-orange text-3xl font-black mb-4">
                 {name.charAt(0).toUpperCase()}
               </div>
@@ -55,7 +58,7 @@ export default function ProfilePage() {
               </div>
             </Card>
 
-            <Card padding="md" className="space-y-3">
+            <Card padding="md" className="bg-white/85 backdrop-blur-3xl border border-white/50 shadow-xl space-y-3">
               <h3 className="text-xs font-bold text-hop-ink uppercase tracking-wider">Account Tier</h3>
               <p className="text-xs text-hop-muted leading-relaxed">
                 Standard passenger tier. Real-time updates, mid-journey boarding notifications, and 24/7 client care options are fully active.
@@ -66,41 +69,20 @@ export default function ProfilePage() {
           {/* Right Column: Editable Forms */}
           <div className="md:col-span-8 space-y-6">
             {/* Personal Details */}
-            <Card padding="md" className="space-y-4">
+            <Card padding="md" className="bg-white/85 backdrop-blur-3xl border border-white/50 shadow-xl space-y-4">
               <h3 className="text-base font-bold text-hop-ink pb-2 border-b border-hop-border/30 flex items-center gap-2">
                 <User className="w-4 h-4 text-hop-orange" />
                 Personal Information
               </h3>
               <div className="grid sm:grid-cols-2 gap-4">
-                <Input
-                  label="Full Name"
-                  placeholder="Enter name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  required
-                />
-                <Input
-                  label="Phone Number"
-                  placeholder="e.g. 0244123456"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  required
-                  icon={<Phone className="w-4 h-4 text-hop-muted" />}
-                />
+                <Input label="Full Name" placeholder="Enter name" value={name} onChange={(e) => setName(e.target.value)} required />
+                <Input label="Phone Number" placeholder="e.g. 0244123456" value={phone} onChange={(e) => setPhone(e.target.value)} required icon={<Phone className="w-4 h-4 text-hop-muted" />} />
               </div>
-              <Input
-                label="Email Address"
-                placeholder="email@example.com"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                icon={<Mail className="w-4 h-4 text-hop-muted" />}
-              />
+              <Input label="Email Address" placeholder="email@example.com" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required icon={<Mail className="w-4 h-4 text-hop-muted" />} />
             </Card>
 
             {/* Payment Settings */}
-            <Card padding="md" className="space-y-4">
+            <Card padding="md" className="bg-white/85 backdrop-blur-3xl border border-white/50 shadow-xl space-y-4">
               <h3 className="text-base font-bold text-hop-ink pb-2 border-b border-hop-border/30 flex items-center gap-2">
                 <CreditCard className="w-4 h-4 text-hop-orange" />
                 Momo Payment setup
@@ -118,13 +100,7 @@ export default function ProfilePage() {
                     <option value="AT">AT Money</option>
                   </select>
                 </div>
-                <Input
-                  label="Momo Wallet Phone"
-                  placeholder="e.g. 0244123456"
-                  value={momoNumber}
-                  onChange={(e) => setMomoNumber(e.target.value)}
-                  icon={<Phone className="w-4 h-4 text-hop-muted" />}
-                />
+                <Input label="Momo Wallet Phone" placeholder="e.g. 0244123456" value={momoNumber} onChange={(e) => setMomoNumber(e.target.value)} icon={<Phone className="w-4 h-4 text-hop-muted" />} />
               </div>
             </Card>
 

@@ -8,6 +8,7 @@ import Card from '@/components/ui/Card';
 import { useAuthStore } from '@/store/auth.store';
 import { Lock, Mail, ArrowRight, Building2, ShieldAlert, KeyRound } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 import toast from 'react-hot-toast';
 
 const COMPANY_ACCESS_CODE =
@@ -79,8 +80,14 @@ export default function CompanyLoginPage() {
         <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-hop-dark border border-white/10 mb-4">
           <Building2 className="w-6 h-6 text-hop-orange" />
         </div>
-        <Link href="/" className="block text-2xl font-black tracking-tight text-white mt-1">
-          hop<span className="text-hop-orange">On</span>
+        <Link href="/" className="inline-block flex justify-center mt-1">
+          <Image
+            src="/hopOn_v4.png"
+            alt="hopOn logo"
+            width={120}
+            height={48}
+            className="object-contain brightness-0 invert"
+          />
         </Link>
         <h2 className="mt-4 text-xl font-extrabold text-white tracking-tight">
           {stage === 'gate' ? 'Company Portal Access' : 'Company Admin Sign In'}

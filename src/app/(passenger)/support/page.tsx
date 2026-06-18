@@ -31,17 +31,20 @@ export default function SupportPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-hop-bg text-hop-ink pt-24 pb-16">
+    <div
+      className="min-h-screen pt-24 pb-16 text-white selection:bg-hop-orange selection:text-white"
+      style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.90) 0%, rgba(0,0,0,0.55) 50%, rgba(0,0,0,0.90) 100%), url("/images/luxury-hero.png") center/cover no-repeat' }}
+    >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 animate-fade-in-up">
         {/* Header */}
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-hop-orange/10 border border-hop-orange/20 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] text-hop-orange mb-4 shadow-sm">
             Support
           </div>
-          <h1 className="text-4xl sm:text-5xl font-black tracking-tight mb-4 text-hop-ink leading-[1.1]">
+          <h1 className="text-4xl sm:text-5xl font-black tracking-tight mb-4 text-white leading-[1.1]">
             How can we help <span className="text-hop-orange">you?</span>
           </h1>
-          <p className="text-hop-muted text-base sm:text-lg max-w-xl mx-auto font-medium">
+          <p className="text-white/70 text-base sm:text-lg max-w-xl mx-auto font-medium">
             Search our knowledge base or get in touch with our support team. We're here 24/7 to make sure your journey is smooth.
           </p>
         </div>
@@ -54,7 +57,7 @@ export default function SupportPage() {
           <input
             type="text"
             placeholder="Search for articles, questions..."
-            className="w-full pl-14 pr-4 py-4 rounded-2xl border border-hop-border bg-white text-hop-ink font-semibold shadow-sm focus:outline-none focus:border-hop-ink focus:ring-2 focus:ring-hop-ink/10 transition-all text-base sm:text-lg"
+            className="w-full pl-14 pr-4 py-4 rounded-2xl border border-white/20 bg-white/10 backdrop-blur-md text-white placeholder:text-white/40 font-semibold shadow-sm focus:outline-none focus:border-hop-orange/50 focus:ring-2 focus:ring-hop-orange/20 transition-all text-base sm:text-lg"
           />
         </div>
 
@@ -66,7 +69,7 @@ export default function SupportPage() {
             { icon: <Bus className="w-6 h-6" />, title: "Journey", desc: "Boarding, luggage & stations" },
             { icon: <Settings className="w-6 h-6" />, title: "Account", desc: "Profile, password & preferences" },
           ].map((cat, i) => (
-            <div key={i} className="bg-white border border-hop-border rounded-2xl p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer group text-center flex flex-col items-center">
+            <div key={i} className="bg-white/85 backdrop-blur-3xl border border-white/50 rounded-2xl p-6 shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 cursor-pointer group text-center flex flex-col items-center">
               <div className="w-14 h-14 bg-hop-orange/10 text-hop-orange rounded-2xl flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-hop-orange group-hover:text-white transition-all duration-300 shadow-sm">
                 {cat.icon}
               </div>
@@ -78,15 +81,15 @@ export default function SupportPage() {
 
         {/* FAQs */}
         <div className="mb-20">
-          <h2 className="text-2xl sm:text-3xl font-black text-hop-ink mb-8 tracking-tight text-center">Frequently Asked Questions</h2>
+          <h2 className="text-2xl sm:text-3xl font-black text-white mb-8 tracking-tight text-center">Frequently Asked Questions</h2>
           <div className="space-y-3 max-w-3xl mx-auto">
             {faqs.map((faq, index) => (
               <div 
                 key={index} 
-                className="bg-white border border-hop-border rounded-2xl overflow-hidden transition-all duration-200 shadow-sm"
+                className="bg-white/85 backdrop-blur-3xl border border-white/50 rounded-2xl overflow-hidden transition-all duration-200 shadow-xl"
               >
                 <button
-                  className="w-full px-6 py-5 flex items-center justify-between text-left font-bold text-hop-ink hover:bg-neutral-50 transition-colors"
+                  className="w-full px-6 py-5 flex items-center justify-between text-left font-bold text-hop-ink hover:bg-white/95 transition-colors"
                   onClick={() => setOpenFaq(openFaq === index ? null : index)}
                 >
                   <span className="text-base sm:text-lg pr-4">{faq.question}</span>
